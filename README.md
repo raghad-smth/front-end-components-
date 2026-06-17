@@ -43,6 +43,12 @@ HTML_COMPONENTS/
     modals/
       index.html
       modals.css
+    icons/
+      index.html
+      icons.css
+    empty-states/
+      index.html
+      empty-states.css
     workflow-builder/
       index.html
       workflow-builder.css
@@ -105,6 +111,8 @@ Most component CSS files already import `base.css`, and `base.css` imports `toke
 | `src/components/molecules/RecentGenerationsCard.tsx` | `components/molecules` |
 | `src/components/molecules/UsageThisMonthCard.tsx` | `components/molecules` |
 | `src/layouts/DashboardLayout.tsx` | `components/layout` and `templates/dashboard` |
+| `src/pages/dashboard/Home.tsx` | `templates/dashboard` and `components/molecules` |
+| `src/pages/dashboard/ChatAgents.tsx` | `components/feature-cards`, `components/agent-panels`, and `components/empty-states` |
 | `src/pages/dashboard/chat-agents/AgentCard.tsx` | `components/feature-cards` |
 | `src/pages/dashboard/chat-agents/AgentOverviewPanel.tsx` | `components/agent-panels` |
 | `src/pages/dashboard/chat-agents/TestChatPanel.tsx` | `components/agent-panels` |
@@ -114,13 +122,16 @@ Most component CSS files already import `base.css`, and `base.css` imports `toke
 | `src/pages/dashboard/chat-agents/integrations/WhatsAppModal.tsx` | `components/modals` |
 | `src/pages/dashboard/chat-agents/integrations/TelegramModal.tsx` | `components/modals` |
 | `src/pages/dashboard/chat-agents/integrations/MessengerModal.tsx` | `components/modals` |
+| `src/pages/dashboard/VoiceAgents.tsx` | `components/feature-cards`, `components/agent-panels`, and `components/empty-states` |
 | `src/pages/dashboard/voice-agents/VoiceAgentCard.tsx` | `components/feature-cards` |
 | `src/pages/dashboard/voice-agents/VoiceAgentOverviewPanel.tsx` | `components/agent-panels` |
 | `src/pages/dashboard/voice-agents/VoiceAgentFormPage.tsx` | `components/auth-legal` form patterns and `components/atoms` |
 | `src/pages/dashboard/voice-agents/VoiceAgentTestPage.tsx` | `components/agent-panels` |
 | `src/pages/dashboard/voice-agents/VoiceTemplateSelectionPage.tsx` | `components/agent-panels` |
 | `src/pages/dashboard/voice-agents/integrations/TwilioModal.tsx` | `components/modals` |
+| `src/pages/dashboard/Workflows.tsx` | `components/feature-cards`, `components/workflow-builder`, and `components/empty-states` |
 | `src/pages/dashboard/workflows/WorkflowCard.tsx` | `components/feature-cards` |
+| `src/pages/dashboard/workflows/nodeIcon.tsx` | `components/workflow-builder` node icon patterns |
 | `src/pages/dashboard/workflows/WorkflowBuilderPage.tsx` | `components/workflow-builder` |
 | `src/pages/dashboard/workflows/WorkflowRunsPage.tsx` | `components/molecules` table patterns |
 | `src/pages/dashboard/workflows/WorkflowsTemplatesPage.tsx` | `components/agent-panels` template patterns |
@@ -143,8 +154,10 @@ Most component CSS files already import `base.css`, and `base.css` imports `toke
 | `src/pages/dashboard/TextToSpeech.tsx` | `components/speech` |
 | `src/pages/dashboard/SpeechToText.tsx` | `components/speech` |
 | `src/components/billing/ManageSubscriptions.tsx` | `components/feature-cards` |
+| `src/components/icons/CurrencyIcon.tsx` | `components/icons` |
 | `src/pages/dashboard/Billing.tsx` | `components/feature-cards` and `components/modals` |
 | `src/pages/dashboard/BillingSuccess.tsx` | `components/modals` success state |
+| `src/pages/dashboard/Placeholder.tsx` | `components/empty-states` |
 | `src/pages/dashboard/Settings.tsx` | `components/auth-legal` settings sections |
 | `src/pages/dashboard/settings/components/DeleteAccountModal.tsx` | `components/modals` |
 | `src/pages/auth/components/RightSide.tsx` | `components/feature-cards` |
@@ -174,3 +187,5 @@ The templates show how the components combine into full static pages:
 React data, hooks, routing, and API calls were replaced with static placeholder content.
 
 Interactive behavior that was React-specific, such as dropdown state, routing, and API loading, is represented visually. Add small JavaScript only where a static site needs real behavior.
+
+`src/components/PrivateRoute.tsx` is an auth/routing guard and has no standalone static HTML/CSS version.
